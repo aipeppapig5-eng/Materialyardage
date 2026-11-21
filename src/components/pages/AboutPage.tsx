@@ -1,5 +1,6 @@
 import React from 'react';
 import { Target, Award, CheckCircle2, ShieldCheck, Calculator, Compass } from 'lucide-react';
+import { EDITORIAL_UPDATES } from '../../data/editorialUpdates';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -38,7 +39,7 @@ export const AboutPage: React.FC = () => {
           <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
             <Calculator className="w-4 h-4" />
           </div>
-          <h3 className="font-bold text-slate-900 text-sm">2D Packing & Algorithmic Geometry</h3>
+          <h3 className="font-bold text-slate-900 text-sm">2D Packing &amp; Algorithmic Geometry</h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             Rather than dividing raw square inches by bolt width, our 2D bin-packing visualizer simulates genuine roll layout, rotation permissions, and off-cut waste mapping.
           </p>
@@ -58,7 +59,7 @@ export const AboutPage: React.FC = () => {
           <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <h3 className="font-bold text-slate-900 text-sm">Open & Free Access</h3>
+          <h3 className="font-bold text-slate-900 text-sm">Open &amp; Free Access</h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             No forced registrations, no hidden paywalls, and no client-side tracking. Instant results with exportable Bills of Materials and CSV spreadsheets.
           </p>
@@ -67,7 +68,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Editorial & Testing Methodology */}
       <section className="space-y-4 text-sm leading-relaxed text-slate-600 bg-slate-50 p-6 rounded-2xl border border-slate-200">
-        <h2 className="text-lg font-bold text-slate-900">Our Calculation & Verification Standards</h2>
+        <h2 className="text-lg font-bold text-slate-900">Our Calculation &amp; Verification Standards</h2>
         <p>
           Every calculator on Material Yardage is developed through a rigorous 3-step verification process:
         </p>
@@ -75,7 +76,7 @@ export const AboutPage: React.FC = () => {
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-slate-900">1. Mathematical & Volumetric Proofing:</strong> Formulas are verified against civil engineering standards (American Concrete Institute ACI-318, ASTM C33 for concrete aggregates) and textile manufacturing tolerances (ASTM D3774).
+              <strong className="text-slate-900">1. Mathematical &amp; Volumetric Proofing:</strong> Formulas are verified against civil engineering standards (American Concrete Institute ACI-318, ASTM C33 for concrete aggregates) and textile manufacturing tolerances (ASTM D3774).
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -93,11 +94,38 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Ongoing Curation & Calibration Log */}
+      <section className="space-y-4">
+        <div className="border-b border-slate-200 pb-2">
+          <h2 className="text-lg font-bold text-slate-900">
+            Editorial Curation &amp; Recent Calibration Updates
+          </h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Quarterly formula audits, supplier bag-weight updates, and guide expansions maintained by our estimating team.
+          </p>
+        </div>
+        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white">
+          {EDITORIAL_UPDATES.map((item) => (
+            <div key={item.isoDate} className="p-4 sm:p-5 space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <time dateTime={item.isoDate} className="font-mono font-semibold text-slate-700 tabular-nums">
+                  {item.date}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-emerald-800">{item.category}</span>
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{item.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Accuracy & Professional Engineering Disclaimer */}
       <section className="space-y-2 text-xs leading-relaxed text-slate-500 border-t border-slate-200 pt-6">
-        <h3 className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Accuracy & Structural Disclaimer</h3>
+        <h3 className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Accuracy &amp; Structural Disclaimer</h3>
         <p>
-          Estimates provided by Material Yardage are intended strictly for planning and budgetary purposes. Because real-world material compaction, moisture saturation, sub-base unevenness, fabric distortion, and supplier packaging variations are beyond our direct control, always confirm final quantities with your local supplier or project engineer prior to placing non-refundable orders.
+          Estimates provided by Material Yardage are intended strictly for planning and budgetary purposes. Because real-world material compaction, moisture saturation, sub-base unevenness, fabric distortion, and supplier packaging variations are beyond our direct control, always confirm final quantities with your local supplier or project engineer prior to placing non-refundable orders. Read our full <a href="/disclaimer" className="text-emerald-800 underline font-semibold">Engineering Disclaimer</a> and <a href="/terms-of-service" className="text-emerald-800 underline font-semibold">Terms of Service</a>.
         </p>
       </section>
     </div>

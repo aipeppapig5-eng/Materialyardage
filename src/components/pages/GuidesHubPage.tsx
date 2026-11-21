@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { GUIDES_DATA, GuideArticle } from '../../data/guidesData';
+import { GUIDES_DATA } from '../../data/guidesData';
 import { CALCULATOR_IMAGES } from '../../data/uiImages';
+import { EDITORIAL_UPDATES } from '../../data/editorialUpdates';
 import {
   BookOpen,
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   Scissors,
   Clock,
   Sparkles,
-  Layers,
 } from 'lucide-react';
 
 interface GuidesHubPageProps {
@@ -192,6 +192,38 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
           );
         })}
       </div>
+
+      {/* Editorial Curation Log */}
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Recent Guide &amp; Material Data Updates
+            </h2>
+            <p className="text-xs text-slate-500">
+              Ongoing editorial reviews of ASTM aggregate tables, concrete bag yields, and textile specs.
+            </p>
+          </div>
+          <a href="/about" className="text-xs font-semibold text-emerald-800 hover:underline whitespace-nowrap">
+            Review Verification Methodology &rarr;
+          </a>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {EDITORIAL_UPDATES.map((item) => (
+            <div key={item.isoDate} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                <time dateTime={item.isoDate} className="font-mono font-semibold text-slate-700 tabular-nums">
+                  {item.date}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-emerald-800">{item.category}</span>
+              </div>
+              <h3 className="text-xs font-bold text-slate-900">{item.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{item.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
