@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig, Plugin } from 'vite';
+import { getAllPrerenderRoutes, injectPrerenderIntoHtml } from './src/utils/prerenderRoute';
 
 function perRouteSeoPlugin(): Plugin {
   return {
@@ -55,9 +56,41 @@ function perRouteSeoPlugin(): Plugin {
   };
 }
 
+function staticPrerenderBuildPlugin(): Plugin {
+  return {
+    name: 'material-yardage-static-prerender',
+    apply: 'build',
+    closeBundle() {
+      const distDir = path.resolve(process.cwd(), 'dist');
+      const baseHtmlPath = path.join(distDir, 'index.html');
+      if (!fs.existsSync(baseHtmlPath)) return;
+
+      const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
+      const routes = getAllPrerenderRoutes();
+      let generatedCount = 0;
+
+      for (const route of routes) {
+        const cleanRoute = route.replace(/^\/+|\/+$/g, '');
+        const html = injectPrerenderIntoHtml(baseHtml, cleanRoute);
+
+        if (cleanRoute === '') {
+          fs.writeFileSync(baseHtmlPath, html, 'utf8');
+        } else {
+          const targetDir = path.join(distDir, cleanRoute);
+          fs.mkdirSync(targetDir, { recursive: true });
+          fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+        }
+        generatedCount++;
+      }
+
+      console.log(`Static pre-render complete: generated ${generatedCount} distinct HTML files in dist/`);
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), perRouteSeoPlugin()],
+    plugins: [react(), tailwindcss(), perRouteSeoPlugin(), staticPrerenderBuildPlugin()],
     resolve: {
       alias: {
         '@': path.resolve('.'),
